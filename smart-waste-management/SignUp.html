@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Smart Waste Management</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            height: 100vh; /* Full height of the viewport */
+            display: flex; /* Use flexbox to center the container */
+            justify-content: center; /* Center horizontally */
+            align-items: center; /* Center vertically */
+            position: relative; /* Position relative for absolute children */
+            background-color: #28a745; /* Green background */
+            background-image: url('https://www.vskills.in/certification/blog/wp-content/uploads/2014/12/waste-management-and-recycling.jpg'); /* Set background image */
+            background-size: cover; /* Cover the entire background */
+            background-position: center; /* Center the image */
+            background-repeat: no-repeat; /* Prevent the image from repeating */
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px; /* Maximum width of the form */
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.8); /* Semi-transparent white */
+        }
+
+        h2 {
+            text-align: center;
+            color: #28a745; /* Green color for headings */
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"],
+        input[type="password"],
+        button {
+            width: 100%; /* Full width */
+            padding: 10px;
+            margin: 10px 0; /* Space between inputs */
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        input:focus {
+            border-color: #28a745; /* Change border color on focus */
+            outline: none; /* Remove default outline */
+        }
+
+        button {
+            background-color: #28a745; /* Green button */
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #218838; /* Darker green on hover */
+        }
+
+        p {
+            text-align: center;
+        }
+
+        a {
+            color: #28a745; /* Green color for links */
+            text-decoration: none; /* Remove underline */
+        }
+
+        a:hover {
+            text-decoration: underline; /* Underline on hover */
+        }
+
+        /* Navigation Styles */
+        .nav {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav ul li {
+            display: inline;
+        }
+
+        .nav ul li a {
+            color: #28a745;
+        }
+
+        .nav ul li a.active {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <ul>
+            <li><a href="homepage1.html">🏠 Home</a></li>
+            <li><a href="service.html">🛠 Services</a></li>
+            <li><a href="aboutpage.html">👥 About</a></li>
+            <li><a href="contact.html" class="active">📞 Contact</a></li>
+            <li><a href="admin_dashboard.html">👤 Admin Dashboard</a></li>
+            <li><a href="login.html">🔐 Login</a></li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h2>Sign Up </h2>
+        <form action="register.php" method="POST">
+            <input type="text" id="name" name="name" placeholder="Full Name" pattern="[A-Za-z\s]{3,}" title="Name must be at least 3 letters long and contain only letters" required list="nameSuggestions">
+            <datalist id="nameSuggestions"></datalist>
+
+            <input type="tel" id="mobile" name="mobile" placeholder="Mobile Number" pattern="\d{10}" title="Mobile number must be exactly 10 digits" required>
+            
+            <input type="email" id="email" name="email" placeholder="Email" required list="emailSuggestions">
+            <datalist id="emailSuggestions"></datalist>
+
+            <input type="password" id="password" name="password" placeholder="Password" minlength="6" title="Password must be at least 6 characters long" required>
+            
+            <input type="password" name="confirmPassword" placeholder="Confirm Password" minlength="6" title="Passwords must match" required>
+            
+            <button type="submit">Register</button>
+            <p>Don't have an account?<a href="login.html">Login Here</a></p>
+        </form>
+    </div>
+
+</body>
+</html>

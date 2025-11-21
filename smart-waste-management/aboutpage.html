@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us - Smart Waste Management</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOveYYUtihrqbrD6Q9Cq0fcUr3Lq0xDjTk9w&s') no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+    }
+
+    header {
+      background: #28a745;
+      padding: 20px 0;
+      text-align: center;
+      border-bottom: 3px solid #1e7e34;
+    }
+
+    header h1 {
+      color: white;
+      font-size: 2.8em;
+      margin: 0;
+    }
+
+    nav {
+      margin-top: 15px;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    nav li {
+      display: inline;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      margin: 0 15px;
+      font-size: 17px;
+      transition: color 0.3s, text-decoration 0.3s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #f8f9fa;
+      text-decoration: underline;
+    }
+
+    .section {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 10px;
+      box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.2);
+      margin: 25px auto;
+      padding: 25px;
+      max-width: 900px;
+    }
+
+    h2 {
+      color: #28a745;
+      border-bottom: 2px solid #28a745;
+      padding-bottom: 10px;
+    }
+
+    p {
+      line-height: 1.7;
+      font-size: 17px;
+    }
+
+    .team {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .member {
+      background: #f5fff7;
+      flex: 1 1 calc(45% - 20px);
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease;
+    }
+
+    .member:hover {
+      transform: translateY(-5px);
+    }
+
+    .member img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #28a745;
+      margin-bottom: 10px;
+    }
+
+    .member h3 {
+      margin: 10px 0 5px;
+      color: #28a745;
+    }
+
+    .member p {
+      font-size: 14px;
+    }
+
+    ul.bullets {
+      padding-left: 20px;
+      list-style-type: square;
+    }
+
+    footer {
+      text-align: center;
+      padding: 12px;
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      font-size: 0.9em;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .team {
+        flex-direction: column;
+      }
+
+      nav a {
+        display: inline-block;
+        margin: 8px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <h1>About Us</h1>
+    <nav>
+      <ul>
+        <li><a href="homepage1.html">🏠 Home</a></li>
+        <li><a href="service.html">🛠 Services</a></li>
+        <li><a href="aboutpage.html" class="active">👥 About</a></li>
+        <li><a href="contact.html">📞 Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Our Mission -->
+  <section class="section">
+    <h2>🌍 Our Mission</h2>
+    <p>At Smart Waste Management, we’re committed to creating a cleaner, greener future. Our mission is to modernize how communities handle waste by using technology and promoting sustainable practices.</p>
+  </section>
+
+  <!-- Why We're Different -->
+  <section class="section">
+    <h2>✨ Why We're Different</h2>
+    <ul class="bullets">
+      <li>Smart tracking and timely pickups</li>
+      <li>Support for recycling and donations</li>
+      <li>User-friendly web system</li>
+      <li>Community-first, eco-friendly approach</li>
+    </ul>
+  </section>
+
+  <!-- Meet the Team -->
+  <section class="section">
+    <h2>🤝 Meet Our Team</h2>
+    <div class="team">
+      <div class="member">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Vaishnavi Jagtap">
+        <h3>Vaishnavi Jagtap</h3>
+        <p>Founder & CEO</p>
+        <p>Leading the mission for sustainable innovation and smarter cities.</p>
+      </div>
+      <div class="member">
+        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Rohan Mehta">
+        <h3>Rohan Mehta</h3>
+        <p>Logistics Manager</p>
+        <p>Overseeing waste routing, truck schedules, and efficiency.</p>
+      </div>
+      <div class="member">
+        <img src="https://randomuser.me/api/portraits/women/55.jpg" alt="Sana Shaikh">
+        <h3>Sana Shaikh</h3>
+        <p>Environment Officer</p>
+        <p>Ensures all our practices stay green and effective.</p>
+      </div>
+      <div class="member">
+        <img src="https://randomuser.me/api/portraits/men/60.jpg" alt="Aditya Kumar">
+        <h3>Aditya Kumar</h3>
+        <p>Web Developer</p>
+        <p>Builds and maintains our user-friendly smart system.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Smart Waste Management. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

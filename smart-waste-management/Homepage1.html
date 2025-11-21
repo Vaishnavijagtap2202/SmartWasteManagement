@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Waste Management</title>
+  <style>
+    /* MAIN PAGE STYLES - Your existing homepage styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: url('https://png.pngtree.com/58pic/32/71/44/40r58PIC3a8xxMrr3jVvt_PIC2018.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      text-align: center;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    nav {
+      background-color: rgba(0, 128, 0, 0.8);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    nav h1 {
+      font-size: 22px;
+      color: white;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    nav ul li {
+      display: inline;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 16px;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover {
+      color: #dfffe1;
+      text-decoration: underline;
+    }
+
+    .main {
+      margin: 80px auto 40px;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 30px 40px;
+      border-radius: 10px;
+      width: fit-content;
+      max-width: 90%;
+    }
+    .main h2 { font-size: 28px; margin-bottom: 15px; }
+    .main p { font-size: 18px; margin-bottom: 20px; }
+    .main button {
+      padding: 12px 25px;
+      border: none;
+      background: #28a745;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .main button:hover { background: green; }
+
+    .info {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      color: black;
+      padding: 20px;
+      border-radius: 10px;
+      width: 260px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+    }
+    .card h3 {
+      margin-bottom: 10px;
+      color: #28a745;
+    }
+    .card p { font-size: 15px; }
+
+    .stats {
+      margin-top: 50px;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 30px 20px;
+      border-radius: 10px;
+      width: 300px;
+      margin-left: auto;
+      margin-right: auto;
+      color: white;
+    }
+    .stats h2 { font-size: 24px; margin-bottom: 10px; }
+    .counter {
+      font-size: 36px;
+      font-weight: bold;
+      color: #28ff7a;
+      margin: 10px 0;
+    }
+
+    .attractive-section, .extra-features {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 1s ease-out, transform 1s ease-out;
+      padding: 40px 20px;
+      margin: 50px auto;
+      width: 80%;
+      max-width: 700px;
+    }
+    .attractive-section.visible, .extra-features.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .attractive-section, .extra-features {
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 10px;
+    }
+    .attractive-section h2, .extra-features h2 {
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+    .attractive-section p, .extra-features p {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    .attractive-section button, .extra-features button {
+      padding: 12px 25px;
+      border: none;
+      background: #28a745;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .attractive-section button:hover, .extra-features button:hover {
+      background: green;
+    }
+
+    .testimonials {
+      position: relative;
+      padding: 40px 20px;
+      margin: 50px auto;
+      width: 90%;
+      max-width: 800px;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .testimonials h2 { font-size: 30px; margin-bottom: 20px; }
+    .testimonial-slide { display: none; font-size: 18px; padding: 20px; }
+    .testimonial-slide.active {
+      display: block;
+      animation: fadeIn 1s ease-in;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #28a745;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+      z-index: 100;
+    }
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      nav { flex-direction: column; align-items: flex-start; }
+      nav ul { flex-direction: column; gap: 10px; margin-top: 10px; }
+      .main { margin: 40px auto; padding: 20px; }
+      .info { flex-direction: column; align-items: center; }
+    }
+
+    /* ADDITIONAL INFO SECTION STYLES */
+    section.extra-info {
+      margin: 40px auto;
+      padding: 30px 20px;
+      width: 90%;
+      max-width: 800px;
+      border-radius: 10px;
+      background-color: white;
+      color: #333;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    .extra-info h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #28a745;
+    }
+    .extra-info ul {
+      padding-left: 20px;
+      list-style: square;
+    }
+    .extra-info li { margin-bottom: 10px; }
+
+    .faq-item {
+      margin-bottom: 15px;
+    }
+    .faq-item button {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      text-align: left;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .faq-item p {
+      display: none;
+      background: #f9f9f9;
+      padding: 10px;
+      border-radius: 0 0 5px 5px;
+      margin-top: 5px;
+    }
+
+    footer {
+      background: #0d4d1f;
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+      margin-top: 60px;
+    }
+    footer h3 { margin-bottom: 10px; }
+    footer p, footer a {
+      color: #dfffe1;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR & MAIN CONTENT (Same as your original) -->
+  <nav>
+    <h1>Smart Waste Management</h1>
+    <ul>
+      <li><a href="homepage1.html">🏠 Home</a></li>
+      <li><a href="service.html">🛠 Services</a></li>
+      <li><a href="aboutpage.html">👥 About</a></li>
+      <li><a href="contact.html">📞 Contact</a></li>
+      <li><a href="login.html">🔐 Login</a></li>
+    </ul>
+  </nav>
+
+  <section class="main">
+    <h2>Welcome to Smart Waste Management</h2>
+    <p>Efficiently manage and dispose of your waste with ease.</p>
+    <button onclick="location.href='SignUp.html'">Sign Up</button>
+  </section>
+
+  <section class="info">
+    <div class="card"><h3>Waste Categories</h3><p>Learn about different types of waste: Solid, Dry, and E-Waste.</p></div>
+    <div class="card"><h3>Recycling</h3><p>Find out how waste is processed and recycled effectively.</p></div>
+    <div class="card"><h3>Donations</h3><p>Donate electronics or furniture for reuse instead of disposal.</p></div>
+  </section>
+
+  <section class="stats">
+    <h2>Our Impact</h2>
+    <div class="counter" id="wasteCollected">0</div>
+    <p>KGs of waste collected this year</p>
+  </section>
+
+  <section class="attractive-section" id="attractiveSection">
+    <h2>Join Our Eco Community</h2>
+    <p>Become part of our growing community committed to a cleaner, greener future.</p>
+    <button onclick="location.href='JoinNow.html'">Join Now</button>
+  </section>
+
+  <section class="extra-features" id="extraFeatures">
+    <h2>Latest Initiatives</h2>
+    <p>Discover our newest projects and initiatives to drive sustainability.</p>
+
+    <button onclick="location.href='Initiative.html'">Learn More</button>
+  </section>
+
+  <section class="testimonials" id="testimonials">
+    <h2>What Our Users Say</h2>
+    <div class="testimonial-slide active"><p>"Smart Waste Management has revolutionized our community!"</p><em>- Alex M.</em></div>
+    <div class="testimonial-slide"><p>"An innovative platform for community involvement."</p><em>- Priya S.</em></div>
+    <div class="testimonial-slide"><p>"Managing waste has never been easier!"</p><em>- Carlos R.</em></div>
+  </section>
+
+  <!-- ADDITIONAL INFO SECTION FROM SECOND FILE -->
+  <section class="extra-info">
+    <h2>📰 News & Updates</h2>
+    <ul>
+      <li>🚮 New waste bins installed in urban sectors.</li>
+      <li>🌱 Compost workshops scheduled every weekend.</li>
+      <li>♻️ E-waste collection drive announced for next month.</li>
+    </ul>
+  </section>
+
+  <section class="extra-info">
+    <h2>❓ Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <button onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'block' ? 'none' : 'block';">
+        How can I report a waste collection issue?
+      </button>
+      <p>You can use the “Contact” section to report any collection delays or problems in your area.</p>
+    </div>
+    <div class="faq-item">
+      <button onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'block' ? 'none' : 'block';">
+        What types of waste can be recycled?
+      </button>
+      <p>Plastics, papers, metals, and certain electronics are commonly recyclable. Check local guidelines for details.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <h3>Smart Waste Management</h3>
+    <p>Creating cleaner cities through smarter systems.</p>
+    <p><a href="mailto:info@smartwaste.com">info@smartwaste.com</a></p>
+  </footer>
+
+  <!-- Back-to-Top Button -->
+  <button class="back-to-top" id="backToTop" onclick="scrollToTop()">↑</button>
+
+  <!-- JavaScript Section -->
+  <script>
+    let count = 0;
+    const target = 5512560;
+    const counter = document.getElementById("wasteCollected");
+    function updateCounter() {
+      const increment = Math.ceil(target / 100);
+      if (count < target) {
+        count += increment;
+        counter.innerText = count;
+        setTimeout(updateCounter, 30);
+      } else {
+        counter.innerText = target;
+      }
+    }
+    window.onload = updateCounter;
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const attractiveSection = document.getElementById('attractiveSection');
+      const extraFeatures = document.getElementById('extraFeatures');
+      const backToTop = document.getElementById('backToTop');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.2 });
+
+      observer.observe(attractiveSection);
+      observer.observe(extraFeatures);
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 200) backToTop.classList.add('visible');
+        else backToTop.classList.remove('visible');
+      });
+    });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let testimonialIndex = 0;
+    const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+    function showNextTestimonial() {
+      testimonialSlides[testimonialIndex].classList.remove('active');
+      testimonialIndex = (testimonialIndex + 1) % testimonialSlides.length;
+      testimonialSlides[testimonialIndex].classList.add('active');
+    }
+    setInterval(showNextTestimonial, 5000);
+  </script>
+</body>
+</html>

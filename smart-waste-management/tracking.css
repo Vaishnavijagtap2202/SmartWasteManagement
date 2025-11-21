@@ -1,0 +1,25 @@
+document.addEventListener("DOMContentLoaded", () => {
+    fetch("http://localhost:5000/api/waste-requests")
+        .then(response => response.json())
+        .then(data => {
+            const tableBody = document.getElementById("trackingTable");
+            tableBody.innerHTML = "";
+
+            data.forEach(request => {
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td>${request.name}</td>
+                    <td>${request.type}</td>
+                    <td>${request.description}</td>
+                    <td>${request.location}</td>
+                    <td>${request.building}</td>
+                    <td>${request.status}</td>
+                `;
+
+                tableBody.appendChild(row);
+            });
+        })
+        .catch(error => console.error("Error fetching data:", error));
+});
+

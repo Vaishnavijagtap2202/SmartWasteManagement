@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Smart Waste Management</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('https://as1.ftcdn.net/jpg/10/c37/47/52/1000_F_1037475282_NKDx1P040YQkQQarXOt5xYrdECIuuYId.webp') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+        }
+
+        header, footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 1rem;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.85);
+            overflow: hidden;
+            padding: 0.7rem 1rem;
+        }
+
+        .navbar ul {
+            list-style-type: none;
+            display: flex;
+            justify-content: center;
+            padding: 0;
+            margin: 0;
+        }
+
+        .navbar li {
+            margin: 0 1rem;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .navbar a:hover, .navbar a.active {
+            color: #4CAF50;
+        }
+
+        .contact {
+            padding: 2rem;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 10px;
+            max-width: 900px;
+            margin: 2rem auto;
+        }
+
+        .contact h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact form {
+            background-color: rgba(255, 255, 255, 0.95);
+            color: #000;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px #00000050;
+            margin-bottom: 2rem;
+        }
+
+        .contact input,
+        .contact textarea,
+        .contact button {
+            width: 100%;
+            margin: 10px 0;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: none;
+            box-sizing: border-box;
+        }
+
+        .contact textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .contact button {
+            background-color: #4CAF50;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .contact button:hover {
+            background-color: #45a049;
+        }
+
+        .contact p {
+            font-size: 1rem;
+            margin: 0.5rem 0;
+        }
+
+        .social-media {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-media li a {
+            color: #4CAF50;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        .map {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+            border-radius: 10px;
+        }
+
+        footer {
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact {
+                padding: 1rem;
+            }
+
+            iframe {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1><u>Contact Us</u></h1>
+    </header>
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="homepage1.html">🏠 Home</a></li>
+            <li><a href="service.html">🛠 Services</a></li>
+            <li><a href="aboutpage.html">👥 About</a></li>
+            <li><a href="contact.html" class="active">📞 Contact</a></li>
+            <li><a href="login.html">🔐 Login</a></li>
+        </ul>
+    </nav>
+
+    <section class="contact">
+        <h2>Get in Touch</h2>
+        <form id="contactForm" action="contact_process.php" method="POST">
+            <input type="text" id="name" name="name" placeholder="Your Name" required list="nameSuggestions">
+            <datalist id="nameSuggestions"></datalist>
+        
+            <input type="email" id="email" name="email" placeholder="Your Email" required list="emailSuggestions">
+            <datalist id="emailSuggestions"></datalist>
+        
+            <textarea name="message" placeholder="Your Message" required></textarea>
+        
+            <button type="submit">Send Message</button>
+        </form>
+        
+
+       
+
+        <h2>Contact Information</h2>
+        <p><strong>Email:</strong> support@smartwastemanagement.com</p>
+        <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+        <p><strong>Address:</strong> 123 Greenway Drive, Eco City, EC 12345</p>
+
+        <h2>Operating Hours</h2>
+        <p>Monday - Friday: 9 AM - 5 PM</p>
+        <p>Saturday: 10 AM - 4 PM</p>
+        <p>Sunday: Closed</p>
+
+        <h2>Follow Us</h2>
+        <p>Stay updated with our latest news and initiatives:</p>
+        <ul class="social-media">
+     
+            <li><a href="https://www.facebook.com/SmartWasteManagement" target="_blank">Facebook</a></li>
+            <li><a href="https://www.instagram.com/SmartWasteManagement" target="_blank">Instagram</a></li>
+        </ul>
+
+        <h2>Location</h2>
+        <div class="map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.921357905503!2d73.81608887524162!3d18.487221070192106!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2bfddedd12713%3A0x7242dd2fb21f7e29!2sShri%20Siddhivinayak%20Mahila%20Mahavidyalaya!5e0!3m2!1sen!2sin!4v1743875560337!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <h2>Privacy Notice</h2>
+        <p>Your information is safe with us. We will not share your details with third parties without your consent.</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Smart Waste Management. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Services - Smart Waste Management</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpdo0Jsu90idNB4mRVxAnFybaArbLV2Zh9YA&s') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+    }
+
+    .navbar {
+      background-color: rgba(40, 167, 69, 0.95);
+      padding: 15px 0;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      font-size: 18px;
+      transition: color 0.3s;
+    }
+
+    .navbar a:hover {
+      color: #d4f4dc;
+    }
+
+    .page-header {
+      text-align: center;
+      margin: 50px 0 30px;
+    }
+
+    .page-header h1 {
+      font-size: 3em;
+      color: #fff;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.6);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2em;
+      color: white;
+      margin-top: 60px;
+      margin-bottom: 20px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+    }
+
+    .services-container,
+    .team-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+      gap: 30px;
+    }
+
+    .service-card,
+    .team-card {
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      padding: 25px 20px;
+      width: 280px;
+      text-align: center;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+      color: #111;
+    }
+
+    .service-card:hover,
+    .team-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+    }
+
+    .service-icon {
+      font-size: 40px;
+      margin-bottom: 15px;
+      color: #28a745;
+    }
+
+    .service-card h2,
+    .team-card h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    .service-card p,
+    .team-card p {
+      font-size: 15px;
+      color: #444;
+    }
+
+    .team-card img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      border: 3px solid #28a745;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: rgba(0, 0, 0, 0.6);
+      color: white;
+      margin-top: 50px;
+    }
+
+    @media (max-width: 768px) {
+      .service-card,
+      .team-card {
+        width: 90%;
+      }
+
+      .page-header h1 {
+        font-size: 2.2em;
+      }
+
+      .navbar a {
+        display: block;
+        margin: 10px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <a href="homepage1.html">🏠 Home</a>
+    <a href="service.html">🛠 Services</a>
+    <a href="aboutpage.html">👥 About</a>
+    <a href="contact.html">📞 Contact</a>
+    <a href="login.html">👥login</a>
+  </div>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1>Our Services</h1>
+  </div>
+
+  <!-- Services Section -->
+  <div class="services-container">
+    <div class="service-card">
+      <div class="service-icon">🚛</div>
+      <h2>Waste Collection</h2>
+      <p>We provide timely residential and commercial waste pickups on schedule.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">♻️</div>
+      <h2>Recycling</h2>
+      <p>Eco-friendly sorting and recycling for plastic, glass, and electronic waste.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎁</div>
+      <h2>Item Donation</h2>
+      <p>Donate usable items like furniture, clothes, and electronics to those in need.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📍</div>
+      <h2>Smart Tracking</h2>
+      <p>Track your request status and pickup history directly from your dashboard.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧹</div>
+      <h2>Community Cleaning</h2>
+      <p>Join us for public space cleanups and environmental awareness drives.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h2>Analytics & Reports</h2>
+      <p>Get insights into your waste contributions and system-wide data stats.</p>
+    </div>
+  </div>
+
+  <!-- Team Section -->
+  <div class="section-title">Meet Our Team</div>
+  <div class="team-container">
+    <div class="team-card">
+      <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Team Member">
+      <h3>Vaishnavi Jagtap</h3>
+      <p>Project Lead & Backend Developer</p>
+    </div>
+
+    <div class="team-card">
+      <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Team Member">
+      <h3>Omkar Jagtap</h3>
+      <p>Frontend Developer & UI Designer</p>
+    </div>
+
+    <div class="team-card">
+      <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="Team Member">
+      <h3>Hanumant Jagtap</h3>
+      <p>Database & API Integration</p>
+    </div>
+
+    <div class="team-card">
+      <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="Team Member">
+      <h3>Chhaya Jagtap</h3>
+      <p>Testing & Documentation</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Smart Waste Management. All rights reserved.
+  </footer>
+
+</body>
+</html>

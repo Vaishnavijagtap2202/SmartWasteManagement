@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Waste Management</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('https://static.vecteezy.com/system/resources/thumbnails/037/386/989/small_2x/ai-generated-yellow-green-and-red-trash-cans-with-recycling-symbol-the-concept-of-nature-conservation-and-separate-waste-collection-photo.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+    }
+
+    header {
+      background: #28a745;
+      padding: 20px;
+      text-align: center;
+      color: white;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      padding: 0;
+      list-style: none;
+      margin: 10px 0;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      color: #28a745;
+      border-bottom: 2px solid #28a745;
+      padding-bottom: 8px;
+    }
+
+    form {
+      display: grid;
+      gap: 10px;
+    }
+
+    input, select, textarea, button {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+
+    .success-message {
+      color: green;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #28a745;
+      color: white;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Smart Waste Management System</h1>
+    <nav>
+      <ul>
+        <li><a href="homepage1.html">🏠 Home</a></li>
+        <li><a href="#wasteForm">➕ Report Waste</a></li>
+        <li><a href="aboutpage.html">👥 About Us</a></li>
+        <li><a href="contact.html">📞 Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Report Form -->
+    <section id="wasteForm">
+      <h2>📝 Report Waste</h2>
+      <form action="submit_waste.php" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <select name="type" required>
+          <option value="" disabled selected>Select Waste Type</option>
+          <option value="Solid Waste">Solid Waste</option>
+          <option value="Dry Waste">Dry Waste</option>
+          <option value="E-Waste">Electronic Waste</option>
+          <option value="Organic Waste">Organic Waste</option>
+          <option value="Hazardous Waste">Hazardous Waste</option>
+          <option value="Biomedical Waste">Biomedical Waste</option>
+        </select>
+        <textarea name="description" placeholder="Describe the waste" required></textarea>
+        <input type="text" name="location" placeholder="Location" required>
+        <input type="text" name="building" placeholder="Building Name" required>
+        <input type="number" name="weight" placeholder="Approximate Weight (in KG)" required min="1">
+        <button type="submit">Submit</button>
+
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Smart Waste Management. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!-- JoinNow.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Join Our Eco Community</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e9fbe5;
+      padding: 30px;
+    }
+    .form-container {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    h2 {
+      color: #28a745;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #28a745;
+      border: none;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    button:hover {
+      background-color: green;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Join Our Eco Community</h2>
+    <form action="join_process.php" method="post">
+      <label for="name">Full Name</label>
+      <input type="text" name="name" required />
+
+      <label for="email">Email</label>
+      <input type="email" name="email" required />
+
+      <label for="interest">Why do you want to join?</label>
+      <textarea name="interest" rows="4" required></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+  <!-- Success Popup -->
+<div id="popup" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="closePopup()">&times;</span>
+      <h2>Success!</h2>
+      <p>Your request has been submitted successfully.</p>
+    </div>
+  </div>
+  
+  <style>
+  .popup {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5);
+  }
+  .popup-content {
+    background: #fff;
+    margin: 15% auto;
+    padding: 20px;
+    border-radius: 12px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+  }
+  .close-btn {
+    float: right;
+    font-size: 24px;
+    cursor: pointer;
+    color: #333;
+  }
+  </style>
+  
+  <script>
+  function closePopup() {
+    document.getElementById('popup').style.display = 'none';
+  }
+  
+  window.onload = function() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('success') === 'true') {
+      document.getElementById('popup').style.display = 'block';
+      // Optional: remove query string after showing popup
+      history.replaceState({}, document.title, window.location.pathname);
+    }
+  };
+  </script>
+  
+</body>
+</html>
